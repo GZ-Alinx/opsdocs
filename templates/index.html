@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} — 灵王运维文档</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #030712; --surface: #0f172a; --surface2: #1e293b; --border: #1e293b;
+      --primary: #10b981; --primary-dim: rgba(16,185,129,0.12);
+      --accent: #3b82f6; --accent-dim: rgba(59,130,246,0.12);
+      --text: #f1f5f9; --muted: #64748b;
+    }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--primary); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.7; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(3,7,18,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px; display: flex; align-items: center; }
+    nav .logo { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    nav .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), #059669); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    nav .nav-links { display: flex; gap: 0.25rem; margin-left: 2rem; }
+    nav .nav-links a { padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.875rem; color: var(--muted); transition: all 0.2s; }
+    nav .nav-links a:hover, nav .nav-links a.active { color: var(--text); background: var(--surface); }
+    nav .nav-right { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+    nav .btn { padding: 0.45rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; }
+    nav .btn-primary { background: var(--primary); color: #030712; }
+    nav .btn-primary:hover { background: #059669; opacity: 1; }
+
+    .hero { padding: 9rem 2rem 4rem; text-align: center; max-width: 900px; margin: 0 auto; }
+    .hero .badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-dim); color: var(--primary); border: 1px solid rgba(16,185,129,0.25); padding: 0.3rem 0.85rem; border-radius: 99px; font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; background: linear-gradient(135deg, #f1f5f9 40%, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
+    .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .hero-actions .btn { padding: 0.65rem 1.5rem; font-size: 0.9rem; border-radius: 10px; font-weight: 600; }
+    .hero-actions .btn-primary { background: var(--primary); color: #030712; }
+    .hero-actions .btn-primary:hover { background: #059669; transform: translateY(-1px); }
+    .hero-actions .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .hero-actions .btn-outline:hover { background: var(--surface); }
+
+    .sections { max-width: 1100px; margin: 0 auto; padding: 0 2rem 5rem; }
+    .section-title { text-align: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: all 0.2s; }
+    .card:hover { border-color: rgba(16,185,129,0.3); transform: translateY(-2px); }
+    .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 1rem; }
+    .card-icon.cicd { background: var(--primary-dim); color: var(--primary); }
+    .card-icon.monitor { background: var(--accent-dim); color: var(--accent); }
+    .card-icon.logging { background: rgba(168,85,247,0.12); color: #a855f7; }
+    .card-icon.clouddb { background: rgba(245,158,11,0.1); color: #f59e0b; }
+    .card-icon.infra { background: rgba(239,68,68,0.1); color: #ef4444; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text); }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .card-links a { font-size: 0.78rem; color: #94a3b8; padding: 0.2rem 0.6rem; border-radius: 6px; background: var(--surface2); transition: all 0.15s; }
+    .card-links a:hover { background: rgba(16,185,129,0.15); color: var(--primary); opacity: 1; }
+
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    ::selection { background: rgba(16,185,129,0.25); }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 0.5rem; text-align: center; } }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <div class="logo-icon">灵</div>
+    <span>灵王 OPS</span>
+  </div>
+  <div class="nav-links">
+    <a href="/">首页</a>
+    <a href="/docs/index.html" class="active">文档</a>
+    <a href="https://github.com/GZ-Alinx/lingwang-ops">GitHub</a>
+  </div>
+  <div class="nav-right">
+    <a href="/" class="btn btn-primary">免费开始</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge"><i class="fa-solid fa-book"></i> 运维文档集合</div>
+  <h1>灵王运维文档集合</h1>
+  <p>覆盖 CICD / 监控 / 日志 / 云数据库 / 基础设施自动化五大方向，生产级配置即取即用。</p>
+  <div class="hero-actions">
+    <a href="#sections" class="btn btn-primary">浏览文档</a>
+    <a href="/docs/cicd/jenkins.html" class="btn btn-outline">快速开始</a>
+  </div>
+</div>
+
+<div class="sections" id="sections">
+  <div class="section-title">文档分类</div>
+  <div class="grid">
+
+    <!-- CICD -->
+    <div class="card">
+      <div class="card-icon cicd"><i class="fa-solid fa-code-branch"></i></div>
+      <h3>CICD</h3>
+      <p>Jenkins · ArgoCD · GitLab · Tekton · EKS · Pipeline · ShareLib · GitOps · DevOps</p>
+      <div class="card-links">
+        <a href="/docs/cicd/jenkins.html">Jenkins</a>
+        <a href="/docs/cicd/argocd.html">ArgoCD</a>
+        <a href="/docs/cicd/gitlab.html">GitLab</a>
+        <a href="/docs/cicd/tekton.html">Tekton</a>
+        <a href="/docs/cicd/eks.html">EKS</a>
+        <a href="/docs/cicd/pipeline.html">Pipeline</a>
+        <a href="/docs/cicd/sharelib.html">ShareLib</a>
+        <a href="/docs/cicd/gitops.html">GitOps</a>
+        <a href="/docs/cicd/devops.html">DevOps</a>
+      </div>
+    </div>
+
+    <!-- 监控 -->
+    <div class="card">
+      <div class="card-icon monitor"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>监控</h3>
+      <p>Prometheus · 多类型 Exporter · Zabbix · HelmChart（Alertmanager/Grafana）</p>
+      <div class="card-links">
+        <a href="/docs/monitor/prometheus.html">Prometheus</a>
+        <a href="/docs/monitor/exporters.html">Exporter</a>
+        <a href="/docs/monitor/zabbix.html">Zabbix</a>
+        <a href="/docs/monitor/helmchart.html">HelmChart</a>
+      </div>
+    </div>
+
+    <!-- 日志 -->
+    <div class="card">
+      <div class="card-icon logging"><i class="fa-solid fa-file-lines"></i></div>
+      <h3>日志系统</h3>
+      <p>Loki 日志系统（独立/EKS Helm部署）· EFK/ELK 日志集群</p>
+      <div class="card-links">
+        <a href="/docs/logging/loki.html">Loki</a>
+        <a href="/docs/logging/efk.html">EFK/ELK</a>
+      </div>
+    </div>
+
+    <!-- 云数据库 -->
+    <div class="card">
+      <div class="card-icon clouddb"><i class="fa-solid fa-database"></i></div>
+      <h3>云数据库</h3>
+      <p>AWS RDS 数据库 · ElastiCache Redis · ActiveMQ / RabbitMQ 消息队列</p>
+      <div class="card-links">
+        <a href="/docs/clouddb/rds.html">RDS</a>
+        <a href="/docs/clouddb/redis.html">Redis</a>
+        <a href="/docs/clouddb/mq.html">MQ</a>
+      </div>
+    </div>
+
+    <!-- 基础设施 -->
+    <div class="card">
+      <div class="card-icon infra"><i class="fa-solid fa-cloud"></i></div>
+      <h3>基础设施</h3>
+      <p>Terraform 全自动拉起云资源 · 模块化设计 · CI/CD 集成</p>
+      <div class="card-links">
+        <a href="/docs/infra/terraform.html">Terraform</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 灵王 OPS · 运维文档集合</span>
+  <span>基于 Cloudflare Pages 构建</span>
+</footer>
+</body>
+</html>
