@@ -381,8 +381,8 @@ def build_index():
         footer_year=2026,
     )
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'docs' / 'index.html').write_text(html)
-    print(f"  ✓ {OUT / 'docs' / 'index.html'}")
+    (OUT / 'index.html').write_text(html)
+    print(f"  ✓ {OUT / 'index.html'}")
 
 if __name__ == '__main__':
     import content_cicd, content_monitor, content_logging, content_clouddb, content_infra
